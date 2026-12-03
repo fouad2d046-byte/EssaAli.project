@@ -1,179 +1,236 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مشروع البرمجة والذكاء الاصطناعي - Essa Ali</title>
+  <title>مبادئ البرمجة والذكاء الاصطناعي | Essa Ali</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg: #f3f4f6;
+      --surface: #ffffff;
+      --surface-soft: #f9fafb;
+      --border: #e5e7eb;
+      --text: #1f2937;
+      --text-muted: #6b7280;
+      --accent: #3b7a75;
+      --accent-soft: rgba(59, 122, 117, 0.12);
+      --code-bg: #1e242b;
+      --code-text: #d1d5db;
+    }
+
+    [data-theme="dark"] {
+      --bg: #12161c;
+      --surface: #1a2029;
+      --surface-soft: #222934;
+      --border: #2c3544;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --accent: #5fa8a0;
+      --accent-soft: rgba(95, 168, 160, 0.14);
+      --code-bg: #11151b;
+      --code-text: #cbd5e1;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      font-family: 'Cairo', Tahoma, sans-serif;
     }
 
     body {
-      background-color: #f6f5f2;
-      color: #27272a;
-      line-height: 1.85;
-      padding: 24px 16px 40px;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      padding: 20px 14px 40px;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    .page {
-      max-width: 860px;
+    .container {
+      max-width: 880px;
       margin: 0 auto;
     }
 
-    .top-bar {
-      background-color: #ffffff;
-      border: 1px solid #e4e1da;
+    /* Header & Theme Toggle */
+    .header-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 26px 24px;
-      margin-bottom: 18px;
-    }
-
-    .top-meta {
-      font-size: 13.5px;
-      color: #2d5a4c;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .top-bar h1 {
-      font-size: 25px;
-      font-weight: 700;
-      color: #18181b;
-      margin-bottom: 8px;
-    }
-
-    .top-bar p {
-      font-size: 15px;
-      color: #52525b;
-    }
-
-    .nav {
+      padding: 22px 24px;
+      margin-bottom: 16px;
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      background-color: #ffffff;
-      border: 1px solid #e4e1da;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .header-info .subject {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .header-info h1 {
+      font-size: 23px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .header-info p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .theme-btn {
+      background-color: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+    }
+
+    /* Navigation */
+    .nav-links {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px 14px;
       margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
-    .nav a {
+    .nav-links a {
       text-decoration: none;
-      color: #3f3f46;
-      font-size: 14px;
+      color: var(--text-muted);
+      font-size: 13.5px;
       font-weight: 600;
-      padding: 5px 12px;
+      padding: 5px 11px;
       border-radius: 8px;
-      transition: background-color 0.2s, color 0.2s;
+      transition: 0.2s;
     }
 
-    .nav a:hover {
-      background-color: #eef3f0;
-      color: #2d5a4c;
+    .nav-links a:hover {
+      background-color: var(--accent-soft);
+      color: var(--accent);
     }
 
+    /* Sections */
     section {
-      background-color: #ffffff;
-      border: 1px solid #e4e1da;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 14px;
       padding: 22px 24px;
       margin-bottom: 18px;
     }
 
     section h2 {
-      font-size: 19px;
+      font-size: 18.5px;
       font-weight: 700;
-      color: #18181b;
       margin-bottom: 14px;
       padding-right: 12px;
-      border-right: 3.5px solid #2d5a4c;
+      border-right: 3px solid var(--accent);
     }
 
-    .intro-text {
-      font-size: 15px;
-      color: #3f3f46;
-    }
-
-    .list-clean {
-      padding-right: 20px;
-      color: #3f3f46;
+    .desc {
       font-size: 14.5px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
     }
 
-    .list-clean li {
-      margin-bottom: 10px;
-    }
-
-    .list-clean strong {
-      color: #18181b;
-    }
-
-    .two-col {
+    /* Grids */
+    .grid-2 {
       display: grid;
       grid-template-columns: 1fr;
       gap: 16px;
     }
 
     @media (min-width: 680px) {
-      .two-col {
+      .grid-2 {
         grid-template-columns: 1fr 1fr;
       }
     }
 
-    .three-col {
+    .grid-3 {
       display: grid;
       grid-template-columns: 1fr;
       gap: 14px;
     }
 
     @media (min-width: 680px) {
-      .three-col {
+      .grid-3 {
         grid-template-columns: repeat(3, 1fr);
       }
     }
 
-    .soft-box {
-      background-color: #faf9f6;
-      border: 1px solid #e8e5de;
+    .sub-card {
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
       border-radius: 10px;
       padding: 16px;
     }
 
-    .soft-box h3 {
+    .sub-card h3 {
       font-size: 16px;
-      font-weight: 700;
-      color: #2d5a4c;
+      color: var(--accent);
       margin-bottom: 8px;
     }
 
-    .soft-box p {
-      font-size: 14px;
-      color: #52525b;
-      margin-bottom: 12px;
+    .sub-card p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .sub-card p:last-child {
+      margin-bottom: 0;
     }
 
     pre {
-      background-color: #1f2421;
-      color: #e4e7e5;
-      padding: 13px;
+      background-color: var(--code-bg);
+      color: var(--code-text);
+      padding: 12px 14px;
       border-radius: 8px;
+      border: 1px solid var(--border);
       font-family: Consolas, "Courier New", monospace;
-      font-size: 13px;
+      font-size: 12.5px;
       direction: ltr;
       text-align: left;
       overflow-x: auto;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
-    .table-wrap {
+    /* Lists */
+    .principles-list {
+      padding-right: 18px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .principles-list li {
+      margin-bottom: 10px;
+    }
+
+    .principles-list strong {
+      color: var(--text);
+    }
+
+    /* Table */
+    .table-box {
       overflow-x: auto;
     }
 
@@ -187,12 +244,12 @@
     th, td {
       padding: 11px 14px;
       text-align: right;
-      border-bottom: 1px solid #ece9e2;
+      border-bottom: 1px solid var(--border);
     }
 
     th {
-      background-color: #faf9f6;
-      color: #2d5a4c;
+      background-color: var(--surface-soft);
+      color: var(--accent);
       font-weight: 700;
     }
 
@@ -200,195 +257,199 @@
       border-bottom: none;
     }
 
-    .calc-area {
-      background-color: #faf9f6;
-      border: 1px solid #e8e5de;
+    /* Interactive Demo */
+    .demo-box {
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
       border-radius: 10px;
       padding: 16px;
     }
 
-    .calc-area p {
-      font-size: 14px;
-      color: #52525b;
-      margin-bottom: 12px;
-    }
-
-    .calc-row {
+    .demo-controls {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       gap: 10px;
+      align-items: center;
+      margin-top: 10px;
     }
 
-    .calc-row input {
-      width: 135px;
+    .demo-controls input {
       padding: 8px 12px;
-      border: 1px solid #d4d4d8;
       border-radius: 8px;
-      background-color: #ffffff;
-      color: #18181b;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      width: 160px;
       font-size: 14px;
     }
 
-    .calc-row input:focus {
+    .demo-controls input:focus {
       outline: none;
-      border-color: #2d5a4c;
+      border-color: var(--accent);
     }
 
-    .calc-row button {
-      background-color: #2d5a4c;
+    .demo-controls button {
+      background-color: var(--accent);
       color: #ffffff;
       border: none;
-      padding: 9px 18px;
+      padding: 8px 16px;
       border-radius: 8px;
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
-      transition: background-color 0.2s;
     }
 
-    .calc-row button:hover {
-      background-color: #23473c;
+    .demo-controls button:hover {
+      opacity: 0.9;
     }
 
-    #calc-result {
+    #demo-output {
       margin-top: 12px;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 700;
-      color: #2d5a4c;
+      color: var(--accent);
     }
 
     footer {
       text-align: center;
-      color: #71717a;
-      font-size: 13.5px;
-      padding-top: 6px;
-    }
-
-    footer strong {
-      color: #3f3f46;
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-top: 10px;
     }
   </style>
 </head>
 <body>
-  <div class="page">
-    <header class="top-bar">
-      <div class="top-meta">الصف الثاني الثانوي العام • مادة البرمجة والذكاء الاصطناعي</div>
-      <h1>مشروع الويب: أساسيات البرمجة والذكاء الاصطناعي</h1>
-      <p>إعداد الطالب: <strong>Essa Ali</strong></p>
+  <div class="container">
+    <!-- Header -->
+    <header class="header-card">
+      <div class="header-info">
+        <div class="subject">مادة البرمجة والذكاء الاصطناعي • الصف الثاني الثانوي</div>
+        <h1>مبادئ البرمجة والذكاء الاصطناعي في Python و JavaScript</h1>
+        <p>إعداد الطالب: <strong>Essa Ali</strong></p>
+      </div>
+      <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()">الوضع النهاري ☀️</button>
     </header>
 
-    <nav class="nav">
-      <a href="#intro">المقدمة</a>
-      <a href="#basics">مبادئ البرمجة</a>
-      <a href="#langs">Python و Java</a>
-      <a href="#ai">الذكاء الاصطناعي</a>
-      <a href="#table">مقارنة</a>
-      <a href="#calc">تطبيق بسيط</a>
+    <!-- Nav -->
+    <nav class="nav-links">
+      <a href="#principles">مبادئ البرمجة</a>
+      <a href="#code-examples">Python و JavaScript</a>
+      <a href="#ai-basics">مبادئ الذكاء الاصطناعي</a>
+      <a href="#comparison">مقارنة اللغتين</a>
+      <a href="#js-practice">تطبيق عملي</a>
     </nav>
 
-    <section id="intro">
-      <h2>مقدمة</h2>
-      <p class="intro-text">
-        قمت بإنشاء هذه الصفحة كمشروع لمادة البرمجة والذكاء الاصطناعي بالاعتماد على أساسيات الويب (HTML و CSS و JavaScript)، لعرض أبرز المفاهيم والمبادئ التي نتعلمها في بداية دراسة البرمجة والذكاء الاصطناعي بأسلوب مبسط وواضح.
-      </p>
-    </section>
-
-    <section id="basics">
-      <h2>مبادئ أساسية في البرمجة</h2>
-      <ul class="list-clean">
-        <li><strong>الخوارزميات:</strong> خطوات متسلسلة ومنطقية تُكتب لحل مشكلة معينة قبل البدء في كتابة الكود.</li>
-        <li><strong>المتغيرات:</strong> مساحات في الذاكرة نُخزّن فيها البيانات المختلفة مثل الأرقام والنصوص.</li>
-        <li><strong>الإدخال والإخراج:</strong> استقبال بيانات من المستخدم وعرض النتيجة المناسبة له.</li>
-        <li><strong>الشروط والتكرار:</strong> تنفيذ أوامر بناءً على شرط معين أو تكرار خطوات محددة عند الحاجة.</li>
+    <!-- 1. Programming Principles -->
+    <section id="principles">
+      <h2>أولاً: المبادئ الأساسية في البرمجة</h2>
+      <p class="desc">تعتمد لغات البرمجة مثل Python و JavaScript على مجموعة من القواعد المشتركة لبناء أي برنامج:</p>
+      <ul class="principles-list">
+        <li><strong>المتغيرات وأنواع البيانات (Variables & Data Types):</strong> تخزين القيم مثل الأرقام (Numbers) والنصوص (Strings) والقيم المنطقية (Boolean).</li>
+        <li><strong>الجمل الشرطية (Conditions):</strong> اتخاذ قرارات داخل الكود بناءً على تحقق شرط معين باستخدام <code>if</code> و <code>else</code>.</li>
+        <li><strong>الحلقات التكرارية (Loops):</strong> تكرار تنفيذ مجموعة أوامر لعدد محدد من المرات مثل <code>for</code> و <code>while</code>.</li>
+        <li><strong>الدوال (Functions):</strong> تقسيم الكود إلى أجزاء صغيرة قابلة لإعادة الاستخدام وتنظيم البرنامج.</li>
       </ul>
     </section>
 
-    <section id="langs">
-      <h2>أمثلة على لغتي Python و Java</h2>
-      <div class="two-col">
-        <div class="soft-box">
+    <!-- 2. Python & JavaScript Examples -->
+    <section id="code-examples">
+      <h2>ثانياً: تطبيق المبادئ في Python و JavaScript</h2>
+      <div class="grid-2">
+        <div class="sub-card">
           <h3>لغة Python</h3>
-          <p>تتميز بوضوح الكود وسهولة قراءته للمبتدئين، وتُستخدم بكثرة في مجالات الذكاء الاصطناعي والبيانات والويب.</p>
-          <pre><code>student = "Essa Ali"
-year = "2nd Secondary"
-print(student, "-", year)</code></pre>
+          <p>تُستخدم في تحليل البيانات وبناء نماذج الذكاء الاصطناعي وتتميز ببساطة كتابتها.</p>
+          <pre><code># متغير وشرط وحلقة تكرار في بايثون
+student = "Essa Ali"
+score = 88
+
+if score >= 50:
+    print(student, "ناجح")
+
+for i in range(1, 4):
+    print("خطوة رقم:", i)</code></pre>
         </div>
 
-        <div class="soft-box">
-          <h3>لغة Java</h3>
-          <p>لغة برمجة منظمة تعتمد على تنظيم الكود داخل كلاسات (Classes)، وتُستخدم في بناء تطبيقات وأنظمة متنوعة.</p>
-          <pre><code>public class Main {
-  public static void main(String[] args) {
-    String student = "Essa Ali";
-    System.out.println("Hello " + student);
-  }
+        <div class="sub-card">
+          <h3>لغة JavaScript</h3>
+          <p>تُستخدم في جعل صفحات الويب تفاعلية وتُشغّل نماذج ذكاء اصطناعي داخل المتصفح.</p>
+          <pre><code>// متغير وشرط وحلقة تكرار في جافاسكريبت
+let student = "Essa Ali";
+let score = 88;
+
+if (score >= 50) {
+  console.log(student + " ناجح");
+}
+
+for (let i = 1; i <= 3; i++) {
+  console.log("خطوة رقم: " + i);
 }</code></pre>
         </div>
       </div>
     </section>
 
-    <section id="ai">
-      <h2>مفاهيم أولية في الذكاء الاصطناعي</h2>
-      <div class="three-col">
-        <div class="soft-box">
-          <h3>الفكرة العامة</h3>
-          <p>تمكين الأنظمة البرمجية من التعلم من البيانات وتحليل الأنماط للمساعدة في حل المشكلات واتخاذ القرار.</p>
+    <!-- 3. AI Principles -->
+    <section id="ai-basics">
+      <h2>ثالثاً: مبادئ الذكاء الاصطناعي في اللغتين</h2>
+      <p class="desc">يرتكز الذكاء الاصطناعي على جعل البرامج قادرة على تحليل البيانات واتخاذ قرارات ذكية:</p>
+      <div class="grid-3">
+        <div class="sub-card">
+          <h3>1. التعلم من البيانات</h3>
+          <p>تدريب البرنامج على أمثلة سابقة لاكتشاف الأنماط، وتُعد Python اللغة الأولى في هذا المجال بفضل مكتباتها.</p>
         </div>
-        <div class="soft-box">
-          <h3>استخدامات يومية</h3>
-          <p>تظهر في الترجمة الفورية، والتعرف على الصور والصوت، واقتراح المحتوى في التطبيقات المختلفة.</p>
+        <div class="sub-card">
+          <h3>2. اتخاذ القرار الآلي</h3>
+          <p>استخدام القواعد المنطقية والاحتمالات لتصنيف البيانات أو توقع النتائج بدقة.</p>
         </div>
-        <div class="soft-box">
-          <h3>دور البرمجة</h3>
-          <p>البرمجة هي الأداة التي نبني بها البرامج والخوارزميات التي يعتمد عليها الذكاء الاصطناعي في عمله.</p>
+        <div class="sub-card">
+          <h3>3. الذكاء الاصطناعي على الويب</h3>
+          <p>تسمح JavaScript بتشغيل ميزات ذكية مباشرة في المتصفح مثل التعرف على الصوت والصور والتفاعل الفوري.</p>
         </div>
       </div>
     </section>
 
-    <section id="table">
-      <h2>مقارنة مختصرة بين Python و Java</h2>
-      <div class="table-wrap">
+    <!-- 4. Comparison -->
+    <section id="comparison">
+      <h2>رابعاً: مقارنة بين Python و JavaScript</h2>
+      <div class="table-box">
         <table>
           <thead>
             <tr>
-              <th>العنصر</th>
+              <th>وجه المقارنة</th>
               <th>Python</th>
-              <th>Java</th>
+              <th>JavaScript</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>أسلوب الكتابة</strong></td>
-              <td>مباشر ومختصر وسهل المتابعة</td>
-              <td>أكثر رسمية وتفصيلاً في البنية</td>
+              <td><strong>مجال الاستخدام الأساسي</strong></td>
+              <td>الذكاء الاصطناعي، تحليل البيانات، السيرفرات</td>
+              <td>تطوير صفحات الويب التفاعلية وتطبيقات المتصفح</td>
             </tr>
             <tr>
-              <td><strong>مجالات شائعة</strong></td>
-              <td>الذكاء الاصطناعي، تحليل البيانات، الويب</td>
-              <td>تطبيقات الأندرويد، الأنظمة المؤسسية</td>
+              <td><strong>طريقة كتابة الكود</strong></td>
+              <td>تعتمد على المسافات البادئة (Indentation) بدون أقواس</td>
+              <td>تعتمد على الأقواس المعقوفة <code>{ }</code></td>
             </tr>
             <tr>
-              <td><strong>آلية التشغيل</strong></td>
-              <td>تُنفّذ سطرًا تلو الآخر</td>
-              <td>تُترجم ثم تُشغّل عبر بيئة Java</td>
+              <td><strong>دورها في الذكاء الاصطناعي</strong></td>
+              <td>بناء وتدريب النماذج الذكية ومعالجة البيانات الكبيرة</td>
+              <td>دمج النماذج الذكية داخل المواقع والتفاعل مع المستخدم</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <section id="calc">
-      <h2>مثال تفاعلي بسيط بـ JavaScript</h2>
-      <div class="calc-area">
-        <p>تجربة بسيطة لجمع رقمين باستخدام JavaScript لتوضيح التعامل مع المدخلات والعمليات الحسابية:</p>
-        <div class="calc-row">
-          <input type="number" id="n1" placeholder="الرقم الأول" />
-          <span>+</span>
-          <input type="number" id="n2" placeholder="الرقم الثاني" />
-          <button onclick="sumNumbers()">احسب</button>
+    <!-- 5. Practical JS Example -->
+    <section id="js-practice">
+      <h2>خامساً: تجربة عملية بـ JavaScript (الجمل الشرطية)</h2>
+      <div class="demo-box">
+        <p class="desc" style="margin-bottom: 6px;">أدخل درجة الطالب (من 0 إلى 100) لتجربة كود الجمل الشرطية <code>if / else</code> في تحديد التقدير:</p>
+        <div class="demo-controls">
+          <input type="number" id="gradeInput" min="0" max="100" placeholder="أدخل الدرجة" />
+          <button onclick="evaluateGrade()">تحقق من النتيجة</button>
         </div>
-        <div id="calc-result"></div>
+        <div id="demo-output"></div>
       </div>
     </section>
 
@@ -398,10 +459,39 @@ print(student, "-", year)</code></pre>
   </div>
 
   <script>
-    function sumNumbers() {
-      const a = Number(document.getElementById("n1").value);
-      const b = Number(document.getElementById("n2").value);
-      document.getElementById("calc-result").textContent = "المجموع: " + (a + b);
+    function toggleTheme() {
+      const html = document.documentElement;
+      const btn = document.getElementById("theme-toggle");
+      if (html.getAttribute("data-theme") === "dark") {
+        html.setAttribute("data-theme", "light");
+        btn.textContent = "الوضع الليلي 🌙";
+      } else {
+        html.setAttribute("data-theme", "dark");
+        btn.textContent = "الوضع النهاري ☀️";
+      }
+    }
+
+    function evaluateGrade() {
+      const val = document.getElementById("gradeInput").value;
+      const output = document.getElementById("demo-output");
+
+      if (val === "") {
+        output.textContent = "من فضلك أدخل درجة أولاً.";
+        return;
+      }
+
+      const score = Number(val);
+      if (score < 0 || score > 100) {
+        output.textContent = "يرجى إدخال درجة صحيحة بين 0 و 100.";
+      } else if (score >= 85) {
+        output.textContent = "التقدير: ممتاز (" + score + "%)";
+      } else if (score >= 70) {
+        output.textContent = "التقدير: جيد جداً (" + score + "%)";
+      } else if (score >= 50) {
+        output.textContent = "التقدير: ناجح (" + score + "%)";
+      } else {
+        output.textContent = "التقدير: يحتاج إلى تحسين (" + score + "%)";
+      }
     }
   </script>
 </body>
