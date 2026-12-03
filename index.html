@@ -90,11 +90,12 @@
       background-color: var(--surface-soft);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 8px 14px;
+      padding: 8px 16px;
       border-radius: 10px;
       font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
+      direction: ltr;
       transition: border-color 0.2s, background-color 0.2s;
     }
 
@@ -257,57 +258,77 @@
       border-bottom: none;
     }
 
-    /* Interactive Demo */
-    .demo-box {
+    /* Full Calculator */
+    .calc-wrapper {
+      max-width: 320px;
+      margin: 10px auto 0;
       background-color: var(--surface-soft);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 14px;
       padding: 16px;
+      direction: ltr;
     }
 
-    .demo-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      margin-top: 10px;
+    .calc-screen {
+      width: 100%;
+      background-color: var(--code-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      text-align: right;
+      font-family: Consolas, "Courier New", monospace;
     }
 
-    .demo-controls input {
-      padding: 8px 12px;
-      border-radius: 8px;
+    .calc-history {
+      font-size: 12px;
+      color: var(--text-muted);
+      min-height: 18px;
+    }
+
+    .calc-current {
+      font-size: 24px;
+      font-weight: 700;
+      overflow-x: auto;
+    }
+
+    .calc-keys {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .calc-keys button {
+      padding: 12px 0;
+      font-size: 16px;
+      font-weight: 700;
+      border-radius: 9px;
       border: 1px solid var(--border);
       background-color: var(--surface);
       color: var(--text);
-      width: 160px;
-      font-size: 14px;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s;
     }
 
-    .demo-controls input:focus {
-      outline: none;
+    .calc-keys button:hover {
       border-color: var(--accent);
     }
 
-    .demo-controls button {
+    .calc-keys button.op-btn {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .calc-keys button.equal-btn {
       background-color: var(--accent);
       color: #ffffff;
-      border: none;
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
+      border-color: var(--accent);
+      grid-column: span 2;
     }
 
-    .demo-controls button:hover {
-      opacity: 0.9;
-    }
-
-    #demo-output {
-      margin-top: 12px;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--accent);
+    .calc-keys button.clear-btn {
+      color: #e06c75;
     }
 
     footer {
@@ -327,7 +348,7 @@
         <h1>مبادئ البرمجة والذكاء الاصطناعي في Python و JavaScript</h1>
         <p>إعداد الطالب: <strong>Essa Ali</strong></p>
       </div>
-      <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()">الوضع النهاري ☀️</button>
+      <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()">Light Mode ☀️</button>
     </header>
 
     <!-- Nav -->
@@ -336,7 +357,7 @@
       <a href="#code-examples">Python و JavaScript</a>
       <a href="#ai-basics">مبادئ الذكاء الاصطناعي</a>
       <a href="#comparison">مقارنة اللغتين</a>
-      <a href="#js-practice">تطبيق عملي</a>
+      <a href="#js-practice">آلة حاسبة JS</a>
     </nav>
 
     <!-- 1. Programming Principles -->
@@ -440,16 +461,40 @@ for (let i = 1; i <= 3; i++) {
       </div>
     </section>
 
-    <!-- 5. Practical JS Example -->
+    <!-- 5. Full Calculator JS -->
     <section id="js-practice">
-      <h2>خامساً: تجربة عملية بـ JavaScript (الجمل الشرطية)</h2>
-      <div class="demo-box">
-        <p class="desc" style="margin-bottom: 6px;">أدخل درجة الطالب (من 0 إلى 100) لتجربة كود الجمل الشرطية <code>if / else</code> في تحديد التقدير:</p>
-        <div class="demo-controls">
-          <input type="number" id="gradeInput" min="0" max="100" placeholder="أدخل الدرجة" />
-          <button onclick="evaluateGrade()">تحقق من النتيجة</button>
+      <h2>خامساً: تطبيق عملي بـ JavaScript (آلة حاسبة متكاملة)</h2>
+      <p class="desc">تطبيق عملي يوضح استخدام الدوال (Functions) والمتغيرات والعمليات الحسابية في JavaScript:</p>
+      <div class="calc-wrapper">
+        <div class="calc-screen">
+          <div class="calc-history" id="calc-history"></div>
+          <div class="calc-current" id="calc-display">0</div>
         </div>
-        <div id="demo-output"></div>
+        <div class="calc-keys">
+          <button class="clear-btn" onclick="clearCalc()">C</button>
+          <button onclick="deleteLast()">DEL</button>
+          <button class="op-btn" onclick="appendValue('%')">%</button>
+          <button class="op-btn" onclick="appendValue('/')">÷</button>
+
+          <button onclick="appendValue('7')">7</button>
+          <button onclick="appendValue('8')">8</button>
+          <button onclick="appendValue('9')">9</button>
+          <button class="op-btn" onclick="appendValue('*')">×</button>
+
+          <button onclick="appendValue('4')">4</button>
+          <button onclick="appendValue('5')">5</button>
+          <button onclick="appendValue('6')">6</button>
+          <button class="op-btn" onclick="appendValue('-')">-</button>
+
+          <button onclick="appendValue('1')">1</button>
+          <button onclick="appendValue('2')">2</button>
+          <button onclick="appendValue('3')">3</button>
+          <button class="op-btn" onclick="appendValue('+')">+</button>
+
+          <button onclick="appendValue('0')">0</button>
+          <button onclick="appendValue('.')">.</button>
+          <button class="equal-btn" onclick="calculateResult()">=</button>
+        </div>
       </div>
     </section>
 
@@ -464,33 +509,60 @@ for (let i = 1; i <= 3; i++) {
       const btn = document.getElementById("theme-toggle");
       if (html.getAttribute("data-theme") === "dark") {
         html.setAttribute("data-theme", "light");
-        btn.textContent = "الوضع الليلي 🌙";
+        btn.textContent = "Dark Mode 🌙";
       } else {
         html.setAttribute("data-theme", "dark");
-        btn.textContent = "الوضع النهاري ☀️";
+        btn.textContent = "Light Mode ☀️";
       }
     }
 
-    function evaluateGrade() {
-      const val = document.getElementById("gradeInput").value;
-      const output = document.getElementById("demo-output");
+    let expression = "";
 
-      if (val === "") {
-        output.textContent = "من فضلك أدخل درجة أولاً.";
-        return;
-      }
+    function updateDisplay() {
+      const display = document.getElementById("calc-display");
+      display.textContent = expression || "0";
+    }
 
-      const score = Number(val);
-      if (score < 0 || score > 100) {
-        output.textContent = "يرجى إدخال درجة صحيحة بين 0 و 100.";
-      } else if (score >= 85) {
-        output.textContent = "التقدير: ممتاز (" + score + "%)";
-      } else if (score >= 70) {
-        output.textContent = "التقدير: جيد جداً (" + score + "%)";
-      } else if (score >= 50) {
-        output.textContent = "التقدير: ناجح (" + score + "%)";
+    function appendValue(val) {
+      const operators = ["+", "-", "*", "/", "%"];
+      const lastChar = expression.slice(-1);
+
+      if (operators.includes(val) && expression === "" && val !== "-") return;
+      if (operators.includes(val) && operators.includes(lastChar)) {
+        expression = expression.slice(0, -1) + val;
       } else {
-        output.textContent = "التقدير: يحتاج إلى تحسين (" + score + "%)";
+        expression += val;
+      }
+      updateDisplay();
+    }
+
+    function clearCalc() {
+      expression = "";
+      document.getElementById("calc-history").textContent = "";
+      updateDisplay();
+    }
+
+    function deleteLast() {
+      expression = expression.slice(0, -1);
+      updateDisplay();
+    }
+
+    function calculateResult() {
+      if (!expression) return;
+      try {
+        const sanitized = expression.replace(/[^0-9+\-*/.%]/g, "");
+        const result = Function('"use strict";return (' + sanitized + ')')();
+        if (!isFinite(result)) {
+          document.getElementById("calc-display").textContent = "خطأ رياضي";
+          expression = "";
+          return;
+        }
+        document.getElementById("calc-history").textContent = expression + " =";
+        expression = String(Number(result.toFixed(6)));
+        updateDisplay();
+      } catch {
+        document.getElementById("calc-display").textContent = "خطأ";
+        expression = "";
       }
     }
   </script>
