@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مشروع الويب - Essa Ali</title>
+  <title>مشروع مادة البرمجة والذكاء الاصطناعي - Essa Ali</title>
   <style>
     * {
       box-sizing: border-box;
@@ -13,90 +14,144 @@
     }
 
     body {
-      background-color: #f4f6f9;
+      background-color: #f0f4f8;
       color: #1e293b;
-      line-height: 1.7;
-      padding: 20px 15px;
+      line-height: 1.75;
+      padding: 20px 14px;
     }
 
-    .wrapper {
-      max-width: 820px;
+    .container {
+      max-width: 880px;
       margin: 0 auto;
       background: #ffffff;
-      border-radius: 10px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      border-radius: 12px;
+      box-shadow: 0 3px 14px rgba(0, 0, 0, 0.07);
+      border: 1px solid #dce3ec;
       overflow: hidden;
-      border: 1px solid #e2e8f0;
     }
 
     header {
       background: #1e3a8a;
       color: #ffffff;
-      padding: 24px 20px;
+      padding: 28px 20px;
       text-align: center;
     }
 
     header h1 {
-      font-size: 24px;
-      margin-bottom: 6px;
+      font-size: 25px;
+      margin-bottom: 8px;
     }
 
     header p {
-      font-size: 14px;
+      font-size: 15px;
       color: #dbeafe;
     }
 
-    .content {
-      padding: 22px;
+    .nav-bar {
+      background: #eff6ff;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      border-bottom: 1px solid #dbeafe;
     }
 
-    .intro {
+    .nav-bar a {
+      text-decoration: none;
+      color: #1e3a8a;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .nav-bar a:hover {
+      text-decoration: underline;
+    }
+
+    .content {
+      padding: 24px 22px;
+    }
+
+    .intro-box {
       background: #f8fafc;
       border-right: 4px solid #1e3a8a;
-      padding: 14px 16px;
+      padding: 15px 18px;
       border-radius: 6px;
-      margin-bottom: 22px;
+      margin-bottom: 26px;
       font-size: 15px;
     }
 
-    h2 {
-      font-size: 19px;
-      color: #1e3a8a;
-      margin-bottom: 12px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid #e2e8f0;
+    section {
+      margin-bottom: 30px;
     }
 
-    .cards {
+    h2 {
+      font-size: 20px;
+      color: #1e3a8a;
+      margin-bottom: 14px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .grid-2 {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 16px;
-      margin-bottom: 24px;
+      gap: 18px;
     }
 
-    @media (min-width: 650px) {
-      .cards {
+    @media (min-width: 680px) {
+      .grid-2 {
         grid-template-columns: 1fr 1fr;
       }
     }
 
-    .box {
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .grid-3 {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+    }
+
+    .card {
       border: 1px solid #cbd5e1;
       border-radius: 8px;
       padding: 16px;
       background: #ffffff;
     }
 
-    .box h3 {
+    .card h3 {
       font-size: 17px;
-      margin-bottom: 8px;
       color: #0f172a;
+      margin-bottom: 8px;
     }
 
-    .box p {
+    .card p {
       font-size: 14px;
       color: #475569;
       margin-bottom: 12px;
+    }
+
+    .ai-item {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .ai-item h3 {
+      font-size: 16px;
+      color: #1e3a8a;
+      margin-bottom: 6px;
+    }
+
+    .ai-item p {
+      font-size: 13.5px;
+      color: #475569;
     }
 
     pre {
@@ -108,12 +163,22 @@
       direction: ltr;
       text-align: left;
       overflow-x: auto;
+      line-height: 1.6;
+    }
+
+    ul.basics-list {
+      padding-right: 20px;
+      font-size: 14.5px;
+      color: #334155;
+    }
+
+    ul.basics-list li {
+      margin-bottom: 8px;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      margin-bottom: 22px;
       font-size: 14px;
     }
 
@@ -128,117 +193,195 @@
       color: #1e3a8a;
     }
 
-    .note-box {
+    .calc-box {
       background: #f8fafc;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
-      padding: 14px 16px;
-      margin-bottom: 10px;
+      padding: 16px;
     }
 
-    .note-box button {
+    .calc-box p {
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .calc-inputs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .calc-inputs input {
+      padding: 8px 10px;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      width: 130px;
+      font-size: 14px;
+    }
+
+    .calc-inputs button {
       background: #1e3a8a;
-      color: #fff;
+      color: #ffffff;
       border: none;
-      padding: 8px 14px;
+      padding: 8px 16px;
       border-radius: 6px;
       cursor: pointer;
       font-size: 14px;
-      margin-top: 8px;
     }
 
-    .note-box button:hover {
+    .calc-inputs button:hover {
       background: #1d4ed8;
     }
 
-    #msg {
-      margin-top: 10px;
-      font-size: 14px;
-      color: #15803d;
+    #calc-result {
+      margin-top: 12px;
       font-weight: bold;
+      color: #15803d;
+      font-size: 15px;
     }
 
     footer {
       text-align: center;
-      padding: 14px;
+      padding: 16px;
       background: #f1f5f9;
       color: #475569;
-      font-size: 13px;
+      font-size: 13.5px;
       border-top: 1px solid #e2e8f0;
     }
   </style>
 </head>
 <body>
-  <div class="wrapper">
+  <div class="container">
     <header>
-      <h1>مشروع الويب - لغتا Python و Java</h1>
+      <h1>مشروع مادة البرمجة والذكاء الاصطناعي</h1>
       <p>إعداد الطالب: Essa Ali | الصف الثاني الثانوي العام</p>
     </header>
 
+    <nav class="nav-bar">
+      <a href="#basics">مبادئ البرمجة</a>
+      <a href="#languages">Python و Java</a>
+      <a href="#ai">الذكاء الاصطناعي</a>
+      <a href="#compare">مقارنة اللغات</a>
+      <a href="#js-demo">تطبيق عملي</a>
+    </nav>
+
     <div class="content">
-      <div class="intro">
-        هذه صفحة ويب بسيطة قمت بتصميمها باستخدام <strong>HTML</strong> و <strong>CSS</strong> و <strong>JavaScript</strong>، وتتناول نبذة مختصرة وأمثلة بسيطة عن لغتي <strong>Python</strong> و <strong>Java</strong>.
+      <div class="intro-box">
+        أهلاً بكم في مشروعي لمادة <strong>البرمجة والذكاء الاصطناعي</strong>. تم تصميم هذه الصفحة باستخدام أساسيات تطوير الويب (<strong>HTML</strong> لبناء الهيكل، و<strong>CSS</strong> للتنسيق، و<strong>JavaScript</strong> للتفاعل)، وتستعرض أهم المبادئ الأساسية التي درسناها في البرمجة والذكاء الاصطناعي.
       </div>
 
-      <h2>أمثلة بسيطة</h2>
-      <div class="cards">
-        <div class="box">
-          <h3>لغة Python</h3>
-          <p>لغة برمجة سهلة وواضحة، تُستخدم في مجالات متعددة مثل البرمجة والبيانات والذكاء الاصطناعي.</p>
-          <pre><code>name = "Essa Ali"
-print("Hello " + name)</code></pre>
-        </div>
+      <section id="basics">
+        <h2>أولاً: مبادئ البرمجة الأساسية</h2>
+        <ul class="basics-list">
+          <li><strong>الخوارزميات (Algorithms):</strong> مجموعة من الخطوات المنطقية المرتبة لحل مشكلة معينة قبل كتابة الكود.</li>
+          <li><strong>المتغيرات (Variables):</strong> أماكن في الذاكرة لتخزين البيانات مثل الأرقام والنصوص.</li>
+          <li><strong>جمل الإدخال والإخراج (Input & Output):</strong> استقبال البيانات من المستخدم وطباعة النتائج على الشاشة.</li>
+          <li><strong>الجمل الشرطية والتكرار:</strong> اتخاذ قرارات داخل البرنامج (مثل <code>if</code>) أو تكرار تنفيذ أمر معين.</li>
+        </ul>
+      </section>
 
-        <div class="box">
-          <h3>لغة Java</h3>
-          <p>لغة برمجة تُستخدم في بناء تطبيقات وبرامج متنوعة وتعتمد على تنظيم الكود داخل كلاسات.</p>
-          <pre><code>public class Main {
+      <section id="languages">
+        <h2>ثانياً: أمثلة عملية بلغة Python و Java</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>لغة Python</h3>
+            <p>تتميز ببساطة كتابتها وقربها من اللغة الإنجليزية، وتُعد اللغة الأساسية في مجال الذكاء الاصطناعي وتحليل البيانات.</p>
+            <pre><code># مثال تعريف متغيرات وطباعة رسالة
+student_name = "Essa Ali"
+grade = 2
+print("Student:", student_name)
+print("Grade:", grade)</code></pre>
+          </div>
+
+          <div class="card">
+            <h3>لغة Java</h3>
+            <p>لغة برمجة منظمة وقوية تعتمد على البرمجة كائنية التوجه (OOP)، وتُستخدم في بناء التطبيقات والأنظمة الكبيرة.</p>
+            <pre><code>// مثال برنامج بسيط بلغة جافا
+public class Project {
   public static void main(String[] args) {
-    System.out.println("Hello Essa Ali");
+    String name = "Essa Ali";
+    System.out.println("Welcome " + name);
   }
 }</code></pre>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <h2>مقارنة مختصرة</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>النقطة</th>
-            <th>Python</th>
-            <th>Java</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>كتابة الكود</td>
-            <td>مختصرة وسهلة</td>
-            <td>أكثر تفصيلاً ومنظمة</td>
-          </tr>
-          <tr>
-            <td>الاستخدام</td>
-            <td>السكربتات، البيانات، الويب</td>
-            <td>التطبيقات والأنظمة</td>
-          </tr>
-        </tbody>
-      </table>
+      <section id="ai">
+        <h2>ثالثاً: مقدمة في الذكاء الاصطناعي (AI)</h2>
+        <div class="grid-3">
+          <div class="ai-item">
+            <h3>ما هو الذكاء الاصطناعي؟</h3>
+            <p>هو قدرة الأنظمة وبرامج الكمبيوتر على محاكاة التفكير البشري والتعلم من البيانات لاتخاذ قرارات ذكية.</p>
+          </div>
+          <div class="ai-item">
+            <h3>تطبيقات في حياتنا</h3>
+            <p>يظهر في المساعدات الصوتية، ترجمة النصوص، اقتراحات الفيديوهات، والتعرف على الوجوه والصور.</p>
+          </div>
+          <div class="ai-item">
+            <h3>علاقته بالبرمجة</h3>
+            <p>نستخدم لغات البرمجة مثل Python لكتابة الخوارزميات وتدريب النماذج الذكية على البيانات.</p>
+          </div>
+        </div>
+      </section>
 
-      <h2>تفاعل بسيط بـ JavaScript</h2>
-      <div class="note-box">
-        <p>اضغط على الزر لعرض رسالة ترحيب بسيطة:</p>
-        <button onclick="sayHello()">عرض الرسالة</button>
-        <div id="msg"></div>
-      </div>
+      <section id="compare">
+        <h2>رابعاً: مقارنة مبسطة بين Python و Java</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>وجه المقارنة</th>
+              <th>Python</th>
+              <th>Java</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>سهولة الكتابة</strong></td>
+              <td>قصيرة وبسيطة وسهلة للمبتدئين</td>
+              <td>تحتاج كتابة تفاصيل وقواعد أكثر دقة</td>
+            </tr>
+            <tr>
+              <td><strong>أهم المجالات</strong></td>
+              <td>الذكاء الاصطناعي، البيانات، المواقع</td>
+              <td>تطبيقات الأندرويد، برامج الشركات</td>
+            </tr>
+            <tr>
+              <td><strong>طريقة التنفيذ</strong></td>
+              <td>تُنفذ سطرًا بسطر (Interpreted)</td>
+              <td>تُترجم أولاً ثم تعمل (Compiled)</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="js-demo">
+        <h2>خامساً: تطبيق عملي بسيط بـ JavaScript</h2>
+        <div class="calc-box">
+          <p>نموذج آلة حاسبة بسيطة لجمع رقمين لتوضيح عمل المتغيرات والعمليات الحسابية في صفحة الويب:</p>
+          <div class="calc-inputs">
+            <input type="number" id="num1" placeholder="الرقم الأول" />
+            <span>+</span>
+            <input type="number" id="num2" placeholder="الرقم الثاني" />
+            <button onclick="calculateSum()">احسب المجموع</button>
+          </div>
+          <div id="calc-result"></div>
+        </div>
+      </section>
     </div>
 
     <footer>
-      مشروع الطالب Essa Ali - 2 ثانوي عام
+      تم إعداد هذا المشروع بواسطة الطالب: <strong>Essa Ali</strong> — الصف الثاني الثانوي العام
     </footer>
   </div>
 
   <script>
-    function sayHello() {
-      document.getElementById("msg").textContent = "أهلاً بكم في مشروع الطالب Essa Ali.";
+    function calculateSum() {
+      const n1 = Number(document.getElementById("num1").value);
+      const n2 = Number(document.getElementById("num2").value);
+      const result = n1 + n2;
+      document.getElementById("calc-result").textContent = "الناتج هو: " + result;
     }
   </script>
 </body>
